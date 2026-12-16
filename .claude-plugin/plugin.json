@@ -1,0 +1,14 @@
+{
+  "name": "grid-mindmap",
+  "version": "0.4.0",
+  "description": "格点思维导图：让 Claude 从大纲生成、读取和修改 .mindmap 文件（技能 + MCP 工具）。",
+  "author": { "name": "Littoe" },
+  "repository": "https://github.com/Littoe/MindMap_-",
+  "license": "MIT",
+  "mcpServers": {
+    "grid-mindmap": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp-server/index.js"]
+    }
+  }
+}

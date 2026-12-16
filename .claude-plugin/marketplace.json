@@ -1,0 +1,11 @@
+{
+  "name": "littoe-mindmap",
+  "owner": { "name": "Littoe" },
+  "plugins": [
+    {
+      "name": "grid-mindmap",
+      "source": "./",
+      "description": "格点思维导图：从大纲生成、读取和修改 .mindmap 文件"
+    }
+  ]
+}

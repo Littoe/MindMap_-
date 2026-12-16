@@ -1,0 +1,23 @@
+#gm-kimi-launcher {
+  position: fixed;
+  right: 18px;
+  bottom: 96px;
+  z-index: 2147483000;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid #3b7ddd;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle, #b4b4ac 1.2px, transparent 1.5px) 0 0 / 8px 8px,
+    #fbfbf8;
+  color: #2a63b8;
+  font: bold 12px "SimHei", "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  touch-action: none;
+  user-select: none;
+}
+
+#gm-kimi-launcher:hover {
+  background-color: #eef4fd;
+}

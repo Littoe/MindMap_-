@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "格点思维导图 for Kimi",
+  "version": "0.4.0",
+  "description": "在 Kimi 旁边打开无限格点画布，创作思维导图；可导出 CSV / PDF，或复制为文本大纲发给 Kimi。",
+  "permissions": ["sidePanel"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "打开格点思维导图"
+  },
+  "side_panel": {
+    "default_path": "app/index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://kimi.moonshot.cn/*", "https://www.kimi.com/*", "https://kimi.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ]
+}

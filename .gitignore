@@ -1,0 +1,11 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# 打包产物：只保留 dist/ 中的最新版本
+vscode-extension/*.vsix
+
+# 个人测试文件
+test导出内容/
+示例.mindmap

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>格点思维导图</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand"><span class="logo"></span>格点导图</div>
+    <div class="group">
+      <button data-cmd="new" title="清空为新画布（可撤销）">新建</button>
+      <button data-cmd="open" id="btnOpen" title="打开 .mindmap / JSON 文件">打开</button>
+      <button data-cmd="save" id="btnSave" title="保存为 .mindmap 文件（可在 Cursor 插件中打开）">保存</button>
+    </div>
+    <div class="group">
+      <button data-cmd="undo" title="撤销 Ctrl+Z">↶</button>
+      <button data-cmd="redo" title="重做 Ctrl+Y">↷</button>
+    </div>
+    <div class="group">
+      <button data-cmd="rangeMode" title="框定范围：点这里，再在画布上按住拖出方框">范围</button>
+      <button data-cmd="anchorMode" title="设定图钉锚点：重新打开文件时画布以此为中心">锚点</button>
+    </div>
+    <div class="group menu">
+      <button data-cmd="exportMenu" title="导出">导出 ▾</button>
+      <div class="dropdown" id="exportMenu">
+        <button data-cmd="exportPng" title="带格点底纹，四周比最外侧内容多留一格">画布导出 · PNG</button>
+        <button data-cmd="exportPdf" title="第 1 页为画布，之后为大纲页">画布导出 · PDF</button>
+        <button data-cmd="exportFrame" title="透明底抠图：节点框、连线、注释、固定展开的描述框、贴纸、范围边缘，外加白色描边">框架导出 · 透明 PNG</button>
+        <button data-cmd="partialExport" title="先划定导出区域，再选择画布或框架导出">部分导出…</button>
+        <button data-cmd="exportCsv">CSV 表格</button>
+        <button data-cmd="copyText">复制为文本大纲（发给 AI）</button>
+      </div>
+    </div>
+    <div class="group">
+      <button data-cmd="zoomOut" title="缩小">−</button>
+      <span id="zoomLabel">100%</span>
+      <button data-cmd="zoomIn" title="放大">+</button>
+      <button data-cmd="fit" title="显示全部内容">适应</button>
+    </div>
+    <div class="spacer"></div>
+    <button data-cmd="full" id="btnFull" title="在新标签页中全屏使用" hidden>新标签页</button>
+    <button data-cmd="help" title="操作说明">?</button>
+  </header>
+
+  <main id="stage">
+    <canvas id="canvas"></canvas>
+
+    <div id="tray" title="贴纸：按住拖到画布上">
+      <div class="tray-stack"><span></span><span></span><span></span></div>
+      <div class="tray-label">贴纸</div>
+      <div class="tray-panel">
+        <div class="tray-text">
+          <input id="trayText" type="text" placeholder="给选中颜色写字" title="单击下方某个颜色选中它，在这里写字（8 字以内）；之后从这个颜色撕下的每张贴纸都带这段文字，各颜色互不影响" autocomplete="off" spellcheck="false">
+          <button class="tray-clear" type="button" title="清空预设文字">×</button>
+        </div>
+        <div class="tray-list"></div>
+      </div>
+    </div>
+
+    <div id="ctx" hidden></div>
+    <textarea id="editor" hidden spellcheck="false"></textarea>
+
+    <div id="empty" hidden>
+      <div class="empty-title">双击任意格子开始</div>
+      <div class="empty-sub">双击 → 拖动铺开节点框 → 松开创建</div>
+    </div>
+    <div id="hint" hidden></div>
+    <div id="toast"></div>
+
+    <div id="help" hidden>
+      <div class="help-card">
+        <h2>操作说明（全程一只鼠标）</h2>
+        <table>
+          <tr><td>滚轮</td><td>以光标为中心放大 / 缩小</td></tr>
+          <tr><td>按住空白处拖动</td><td>移动画布，松开完成</td></tr>
+          <tr><td>双击空白格子</td><td>进入框选建节点：拖动铺开节点框，松开创建（单击则建默认 4×2）</td></tr>
+          <tr><td>单击节点</td><td>选中并展开描述；再点描述框即可填写（填写时高度始终多一行，完成后自适应），点空白处自动收起。描述框不会盖住节点框</td></tr>
+          <tr><td>双击节点 / 连线 / 贴纸</td><td>编辑文字 / 注释 / 贴纸文字</td></tr>
+          <tr><td>拖动节点</td><td>沿格点移动；拖右下角蓝色方块改大小</td></tr>
+          <tr><td>从节点四边中点的小圆点拖到另一节点</td><td>建立联系连线（唯一的连线方式，自动选最近格点路线）</td></tr>
+          <tr><td>单击连线</td><td>换线型、箭头、注释及注释在左侧 / 右侧；画布上蓝色虚线是备选路线，点一下即可切换。连线颜色自动跟随上级节点</td></tr>
+          <tr><td>顶栏“范围”</td><td>点一下再在画布上拖出方框，框定范围并选颜色；拖动范围边缘移动，右下角方块改大小；选中范围后可只导出该范围的画布或框架</td></tr>
+          <tr><td>顶栏“锚点”</td><td>在空白格点（避开节点、连线、贴纸）插入图钉；重新打开文件时画布以此为中心</td></tr>
+          <tr><td>导出 → 部分导出</td><td>拖出区域后选择画布导出或框架导出（含压线的节点 / 贴纸 / 注释，不含压线的连线）</td></tr>
+          <tr><td>节点旁 “+”</td><td>新增子节点：默认框跟随鼠标，单击放下或按住拖动铺开，自动连线（可改路线和样式）；最多 3 级</td></tr>
+          <tr><td>节点旁 “−” / “+N”</td><td>收起 / 展开所有下级节点；拖动或删除节点时下级一起移动 / 删除</td></tr>
+          <tr><td>右上角贴纸</td><td>按住彩色圆点拖到画布任意位置；小 / 中 / 大直径为 0.7 / 1.2 / 1.7 格；单击某个颜色可给它写预设文字</td></tr>
+          <tr><td>Shift + 拖动空白</td><td>框选多个节点 / 贴纸 / 范围</td></tr>
+          <tr><td>Delete</td><td>删除所选；Ctrl+Z / Ctrl+Y 撤销 / 重做；方向键微移</td></tr>
+        </table>
+        <button data-close class="primary">开始使用</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="host.js"></script>
+  <script src="router.js"></script>
+  <script src="exporter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

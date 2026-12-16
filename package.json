@@ -1,0 +1,28 @@
+{
+  "name": "grid-mindmap",
+  "version": "0.4.0",
+  "description": "格点思维导图：IDE 插件（Cursor / Trae / VS Code / CodeBuddy）、Kimi 浏览器扩展，以及供 Claude / Kimi / WorkBuddy 等 AI 使用的 MCP 服务器。",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Littoe/MindMap_-.git"
+  },
+  "bin": {
+    "grid-mindmap-mcp": "mcp-server/index.js"
+  },
+  "files": [
+    "mcp-server",
+    "src/exporter.js",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/build.mjs && cd vscode-extension && npx --yes @vscode/vsce package --allow-missing-repository --skip-license -o ../dist/",
+    "mcp": "node mcp-server/index.js",
+    "test": "node scripts/test-mcp.mjs"
+  },
+  "keywords": ["mindmap", "思维导图", "mcp", "cursor", "trae", "claude", "kimi"]
+}

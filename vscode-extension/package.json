@@ -1,0 +1,51 @@
+{
+  "name": "grid-mindmap",
+  "displayName": "格点思维导图 Grid Mindmap",
+  "description": "在无限格点画布上创作思维导图：格点节点、自动寻路连线、彩色贴纸，导出 CSV / PDF / PNG。适用于 Cursor、Trae、VS Code、CodeBuddy、Windsurf 等。",
+  "version": "0.4.0",
+  "publisher": "littoe",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Littoe/MindMap_-.git"
+  },
+  "homepage": "https://github.com/Littoe/MindMap_-",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "mindmap",
+    "思维导图",
+    "canvas",
+    "grid"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "gridMindmap.editor",
+        "displayName": "格点思维导图",
+        "selector": [
+          {
+            "filenamePattern": "*.mindmap"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "gridMindmap.new",
+        "title": "新建格点思维导图",
+        "category": "Grid Mindmap"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "npx --yes @vscode/vsce package --skip-license -o ../dist/"
+  }
+}
