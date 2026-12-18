@@ -8,6 +8,8 @@
 - 导出：画布 PNG / PDF、透明抠图的框架 PNG、部分导出、CSV、文本大纲
 - 全程一只鼠标，零第三方依赖，完全离线
 
+**演示**：[演示视频（1 分 43 秒）](presentation/格点思维导图-演示视频.mp4) · [展示 PPT（8 页）](presentation/格点思维导图-展示.pptx)
+
 ## 选择你的工具
 
 | 工具 | 用法 | 安装 |
@@ -93,6 +95,7 @@ skills/grid-mindmap/   AI 技能说明与文件格式（Claude / Cursor / Trae /
 examples/              示例导图
 dist/                  打包好的 .vsix
 docs/                  需求规格说明、IDE 适配说明
+presentation/          演示视频与展示 PPT
 ```
 
 ## 开发
